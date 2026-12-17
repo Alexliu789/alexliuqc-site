@@ -216,7 +216,7 @@
 
   </main>
 
-  <!-- MODULE 5: FOOTER WITH LINKEDIN CTA, EMAIL & SEAL 2 -->
+  <form id="inquiry-form"><input name="name" placeholder="Your name" required><input name="email" type="email" placeholder="Email" required><input name="brand" placeholder="Brand / company"><textarea name="message" placeholder="What do you need? (CAD audit, QC inspection, tech pack...)" required></textarea><button type="submit">Send inquiry</button><p id="inquiry-status"></p></form><script>document.getElementById('inquiry-form').addEventListener('submit',async(e)=>{e.preventDefault();const f=new FormData(e.target);const s=document.getElementById('inquiry-status');s.textContent='Sending...';try{const r=await fetch('https://alex-node-sg.go.altare.global/inquiry',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.fromEntries(f.entries()))});s.textContent=r.ok?'Received. I reply within 24h.':'Failed, please email jun@alexliuqc.com';if(r.ok)e.target.reset();}catch(err){s.textContent='Failed, please email jun@alexliuqc.com';}});</script>  <!-- MODULE 5: FOOTER WITH LINKEDIN CTA, EMAIL & SEAL 2 -->
   <footer class="site-footer" id="contact">
     <div class="container">
       <div class="footer-panel">
